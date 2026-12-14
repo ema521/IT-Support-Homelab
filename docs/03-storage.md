@@ -1,6 +1,6 @@
-# 03 — Dischi: passaggio da SATA a NVMe
+# 03 - Dischi: passaggio da SATA a NVMe
 
-[← Torna al README](../README.md)
+[Torna al README](../README.md)
 
 All'inizio Proxmox era installato su un SSD SATA. Poi ho aggiunto un SSD NVMe, più veloce, e ho deciso di spostare lì il sistema.
 

@@ -1,6 +1,6 @@
-# 02 — Proxmox irraggiungibile in rete
+# 02 - Proxmox irraggiungibile in rete
 
-[← Torna al README](../README.md)
+[Torna al README](../README.md)
 
 È il problema su cui ho perso più tempo, e alla fine la causa era banale. Lo racconto per intero perché è quello da cui ho imparato di più.
 
@@ -23,10 +23,10 @@ Avevo configurato IP `192.168.1.15` e gateway `192.168.1.1`.
 
 Siccome la scheda di rete era su UP, ho dato per scontato che la rete fosse a posto e ho cominciato a cercare problemi software:
 
-- **il driver della scheda di rete**: una delle ipotesi era un problema del driver `e1000e` con i kernel recenti, quindi ho provato a disattivare alcune funzioni della scheda con `ethtool` e ad aggiungere parametri al kernel (`pcie_aspm=off`, `e1000e.SmartPowerDownEnable=0`). Nessun cambiamento;
-- **il firewall di Proxmox**: l'ho fermato con `pve-firewall stop`. Niente;
-- **il DNS**: il file `/etc/resolv.conf` aveva un errore, l'ho corretto ma non c'entrava;
-- **l'orologio**: ho pensato che il problema fosse `chrony`, ma era il contrario: non si sincronizzava proprio perché il server non aveva rete.
+- il driver della scheda di rete: una delle ipotesi era un problema del driver `e1000e` con i kernel recenti, quindi ho provato a disattivare alcune funzioni della scheda con `ethtool` e ad aggiungere parametri al kernel (`pcie_aspm=off`, `e1000e.SmartPowerDownEnable=0`). Nessun cambiamento;
+- il firewall di Proxmox: l'ho fermato con `pve-firewall stop`. Niente;
+- il DNS: il file `/etc/resolv.conf` aveva un errore, l'ho corretto ma non c'entrava;
+- l'orologio: ho pensato che il problema fosse `chrony`, ma era il contrario: non si sincronizzava proprio perché il server non aveva rete.
 
 ---
 
@@ -81,9 +81,9 @@ Il mio errore è stato dare per scontato come fosse fatta la rete di casa, senza
 
 Adesso, quando un server non va in rete, parto da qui:
 
-1. `ip a` — l'IP è quello che mi aspetto?
-2. `ip r` — il gateway è nella stessa rete dell'IP?
-3. `ip neigh` — il gateway risponde?
+1. `ip a`: l'IP è quello che mi aspetto?
+2. `ip r`: il gateway è nella stessa rete dell'IP?
+3. `ip neigh`: il gateway risponde?
 4. `ping` al gateway
 
 Solo se questi controlli vanno bene passo a guardare DNS, firewall e il resto.
