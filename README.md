@@ -19,7 +19,7 @@ N.B.: Gli indirizzi IP e le porte menzionate o le shell riportate sul porfolio, 
 ## Hardware
 
 - Host principale: HP EliteDesk 800 G2
-  - CPU: Intel Core i7-6700
+  - CPU: Intel Core i7-6700T
   - RAM: 32 GB DDR4 (2x16 GB)
   - Storage: SSD NVMe (prima usavo un SSD SATA, ora scollegato)
   - Scheda di rete: Intel I219-LM (driver `e1000e`)
